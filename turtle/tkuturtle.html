@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>覺軒生態池・烏龜觀察手帳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FBF6E9;
+      --dot-color: #E3D9C1;
+      --card-bg: #FFFFFF;
+      --border-brown: #4A3E35;
+      --border-light: #DFD5BE;
+      --green-main: #5D8A3C;
+      --green-soft: #EBF4E3;
+      --green-dark: #436829;
+      --yellow-main: #F3D179;
+      --yellow-soft: #FEF8E6;
+      --orange-main: #E06D3B;
+      --orange-soft: #FCECE4;
+      --text-dark: #3B312B;
+      --text-muted: #7C6E63;
+      --shadow-soft: 0 4px 0 rgba(74, 62, 53, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      color: var(--text-dark);
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 246, 233, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1.5px solid var(--border-brown);
+      padding: 10px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--green-dark);
+      cursor: pointer;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      border: 1.5px solid var(--border-brown);
+      background: var(--card-bg);
+      color: var(--text-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-pill:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: var(--yellow-soft);
+    }
+
+    .nav-pill.active {
+      background: var(--green-main);
+      color: #fff;
+      border-color: var(--border-brown);
+    }
+
+    .nav-pill.done::after {
+      content: '✓';
+      font-weight: 700;
+      color: var(--green-main);
+      margin-left: 2px;
+    }
+
+    .nav-pill.active.done::after {
+      color: #fff;
+    }
+
+    .nav-pill:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .mode-toggle {
+      border: 1.5px dashed var(--border-brown);
+      background: var(--yellow-soft);
+      color: var(--text-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-toggle.preview-on {
+      background: var(--orange-soft);
+      border-style: solid;
+      border-color: var(--orange-main);
+      color: #9E3D14;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 24px auto 60px;
+      padding: 0 16px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      font-size: 1.65rem;
+      margin: 0 0 6px;
+      color: var(--green-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .note-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-brown);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .progress-banner {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-brown);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-track {
+      height: 14px;
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-brown);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green-main);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* 2x2 Grid Layout (Top 2, Bottom 2) */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 640px) {
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mission-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-brown);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .mission-card.locked {
+      opacity: 0.68;
+      background: #F6F2E8;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--yellow-main);
+      border: 1.5px solid var(--border-brown);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stamp-done {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      border: 2px solid var(--green-main);
+      color: var(--green-main);
+      background: var(--green-soft);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 8px;
+      transform: rotate(6deg);
+    }
+
+    .btn {
+      border: 1.5px solid var(--border-brown);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      background: var(--card-bg);
+      color: var(--text-dark);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 rgba(74, 62, 53, 0.2);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-green { background: var(--green-main); color: #fff; }
+    .btn-yellow { background: var(--yellow-main); color: var(--text-dark); }
+    .btn-orange { background: var(--orange-main); color: #fff; }
+    .btn-soft { background: var(--green-soft); color: var(--green-dark); }
+    .btn-sm { padding: 5px 12px; font-size: 0.82rem; }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .q-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid var(--border-brown);
+    }
+
+    .q-badge.green { background: var(--green-main); }
+    .q-badge.orange { background: var(--orange-main); }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .q-tag.green { background: var(--green-soft); color: var(--green-dark); }
+    .q-tag.orange { background: var(--orange-soft); color: #A64219; }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-item {
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      background: #FFFDF9;
+      transition: all 0.15s ease;
+    }
+
+    .option-item:hover {
+      border-color: var(--border-brown);
+      background: var(--yellow-soft);
+    }
+
+    .option-item.selected {
+      border-color: var(--green-main);
+      background: var(--green-soft);
+      box-shadow: inset 0 0 0 1px var(--green-main);
+    }
+
+    .option-item.selected-orange {
+      border-color: var(--orange-main);
+      background: var(--orange-soft);
+      box-shadow: inset 0 0 0 1px var(--orange-main);
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-brown);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .selected .opt-letter { background: var(--green-main); color: #fff; }
+    .selected-orange .opt-letter { background: var(--orange-main); color: #fff; }
+
+    .likert-row {
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFDF9;
+    }
+
+    .likert-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .likert-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .likert-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-brown);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .likert-btn:hover { background: var(--yellow-soft); }
+    .likert-btn.active { background: var(--green-main); color: #fff; }
+    .likert-btn.active-orange { background: var(--orange-main); color: #fff; }
+
+    .spiral-box {
+      position: relative;
+      border: 1.5px solid var(--border-brown);
+      border-radius: 16px;
+      background: #fff;
+      padding: 14px 16px 14px 36px;
+    }
+
+    .spiral-rings {
+      position: absolute;
+      left: 10px;
+      top: 14px;
+      bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+    }
+
+    .spiral-ring {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-brown);
+      background: var(--bg-cream);
+    }
+
+    .spiral-textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: vertical;
+      min-height: 92px;
+      font-size: 0.95rem;
+      line-height: 28px;
+      background-image: repeating-linear-gradient(transparent, transparent 27px, #E6DEC8 28px);
+    }
+
+    .anatomy-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 740px) {
+      .anatomy-layout { grid-template-columns: 1fr; }
+    }
+
+    .hotspot-btn {
+      border: 1.5px solid var(--border-brown);
+      background: var(--card-bg);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .hotspot-btn.active { background: var(--yellow-main); }
+
+    .feedback-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-brown);
+      display: none;
+    }
+
+    .feedback-banner.correct { display: block; background: var(--green-soft); }
+    .feedback-banner.wrong { display: block; background: var(--orange-soft); }
+
+    .diary-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .diary-grid { grid-template-columns: 1fr; }
+    }
+
+    .gas-frame {
+      width: 100%;
+      height: 680px;
+      border: 1.5px solid var(--border-brown);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .unlock-item {
+      border: 1.5px solid var(--border-brown);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--bg-cream);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .unlock-item.unlocked { background: var(--green-soft); }
+
+    .text-input {
+      width: 100%;
+      max-width: 360px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-brown);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 49, 43, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-cream);
+      border: 2px solid var(--border-brown);
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 8px 0 rgba(59, 49, 43, 0.25);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-brown);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandBtn">
+        <span>🐢</span>
+        <span>覺軒生態池・烏龜觀察手帳</span>
+      </div>
+
+      <nav class="nav-pills" id="navPills">
+        <button type="button" class="nav-pill active" data-target="home">首頁地圖</button>
+        <button type="button" class="nav-pill" data-target="pretest" id="nav-pretest">前測</button>
+        <button type="button" class="nav-pill" data-target="step1" id="nav-step1">1.小百科</button>
+        <button type="button" class="nav-pill" data-target="step2" id="nav-step2">2.迷思挑戰</button>
+        <button type="button" class="nav-pill" data-target="step3" id="nav-step3">3.觀察日記</button>
+        <button type="button" class="nav-pill" data-target="step4" id="nav-step4">4.保育宣導</button>
+        <button type="button" class="nav-pill" data-target="posttest" id="nav-posttest">後測</button>
+      </nav>
+
+      <button type="button" class="mode-toggle" id="modeToggleBtn">🔒 研究模式（依序解鎖）</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 0. HOME DASHBOARD -->
+    <section id="page-home" class="page-section active">
+      <div class="page-header">
+        <h1>＋ 覺軒生態池・烏龜觀察手帳 🐢</h1>
+        <p>歡迎加入校園生態觀察隊！請依序完成前測、四項探索任務與後測，成為合格的生態守護員。</p>
+      </div>
+
+      <div class="progress-banner">
+        <div>
+          <div style="font-weight:700; font-size:1.05rem; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span>觀察員：<span id="displayUserId" style="color:var(--green-dark);">尚未報到（請先填寫前測）</span></span>
+            <button type="button" class="btn btn-sm" id="resetUserBtn" title="清除目前瀏覽器紀錄，讓下一位同學重新體驗">🔄 換下一位觀察員</button>
+          </div>
+          <div style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+            完成四大學習任務後，即可解鎖最終實戰後測與電子結業證書
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
+            <span>學習任務進度</span>
+            <span id="progressText">0 / 4 完成</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-card" style="background: var(--green-soft); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div>
+          <span class="pill-tag" style="background:var(--green-main); color:#fff;">START 任務起點</span>
+          <h3 style="margin:6px 0 4px;">觀察員報到：填寫基礎知識前測</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-dark);">只需約 2 分鐘，了解你目前對烏龜的認識與觀察信心，填完立即開啟四項任務！</p>
+        </div>
+        <button type="button" class="btn btn-green" id="homePretestBtn" data-go="pretest">📝 開始填寫前測</button>
+      </div>
+
+      <!-- 2x2 Mission Cards -->
+      <div class="mission-grid">
+        <div class="mission-card" id="card-step1">
+          <div class="stamp-done" id="stamp-step1" style="display:none;">✓ 已完成</div>
+          <div>
+            <span class="step-badge">STEP 1｜基礎認知</span>
+            <h3 style="margin:4px 0 8px;">🔍 烏龜小百科</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 14px;">點擊互動解剖圖認識背甲、耳後條紋與尾巴特徵，學會分辨台灣原生斑龜與外來紅耳龜。</p>
+          </div>
+          <button type="button" class="btn btn-soft" data-go="step1">進入小百科 →</button>
+        </div>
+
+        <div class="mission-card" id="card-step2">
+          <div class="stamp-done" id="stamp-step2" style="display:none;">✓ 已完成</div>
+          <div>
+            <span class="step-badge">STEP 2｜觀念釐清</span>
+            <h3 style="margin:4px 0 8px;">💡 烏龜迷思大挑戰</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 14px;">烏龜走路一定很慢？殼拿掉還能活嗎？透過 8 道趣味問答破除常見錯誤迷思。</p>
+          </div>
+          <button type="button" class="btn btn-soft" data-go="step2">開始挑戰迷思 →</button>
+        </div>
+
+        <div class="mission-card" id="card-step3">
+          <div class="stamp-done" id="stamp-step3" style="display:none;">✓ 已完成</div>
+          <div>
+            <span class="step-badge">STEP 3｜實地觀察</span>
+            <h3 style="margin:4px 0 8px;">📓 烏龜觀察日記</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 14px;">前往覺軒生態池記錄天氣、數量與烏龜行為，點擊現場觀察到的行為解鎖專屬生態知識卡。</p>
+          </div>
+          <button type="button" class="btn btn-soft" data-go="step3">填寫觀察日記 →</button>
+        </div>
+
+        <div class="mission-card" id="card-step4">
+          <div class="stamp-done" id="stamp-step4" style="display:none;">✓ 已完成</div>
+          <div>
+            <span class="step-badge">STEP 4｜行動守護</span>
+            <h3 style="margin:4px 0 8px;">🌱 環境保育宣導</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin:0 0 14px;">找出生態池常見的 NG 干擾行為，簽署「覺軒生態池守護三大公約」成為友善觀察員。</p>
+          </div>
+          <button type="button" class="btn btn-soft" data-go="step4">學習保育守則 →</button>
+        </div>
+      </div>
+
+      <div class="note-card" style="background: var(--orange-soft); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <div>
+          <span class="pill-tag" style="background:var(--orange-main); color:#fff;">FINAL 結業檢核</span>
+          <h3 style="margin:6px 0 4px;">實戰能力後測 ＆ 網站體驗回饋</h3>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-dark);">完成上面 4 項任務後解鎖！檢驗你的觀察實戰力並頒發個人化結業證書。</p>
+        </div>
+        <button type="button" class="btn btn-orange" id="homePosttestBtn" data-go="posttest">🎓 前往填寫後測</button>
+      </div>
+    </section>
+
+    <!-- PRE-TEST -->
+    <section id="page-pretest" class="page-section">
+      <div class="page-header">
+        <h1>📝 觀察員資格檢定（前測）</h1>
+        <p>請先填寫你的學號或暱稱，並依直覺回答以下 5 題基礎認知與 4 題自我信心評估。</p>
+      </div>
+
+      <div class="note-card">
+        <label style="font-weight:700; display:block; margin-bottom:6px;">
+          學號或暱稱（必填，用於前後測學習成效配對）
+        </label>
+        <input type="text" id="preUserIdInput" class="text-input" placeholder="請輸入學號或暱稱（例如：413730259 或 小宇）" />
+      </div>
+
+      <div id="pretestQuestionsContainer"></div>
+
+      <div class="note-card">
+        <h3 style="margin:0 0 4px;">☀️ 觀察前自我信心評估</h3>
+        <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-muted);">請根據你目前的真實感受點選分數（1 分＝非常不同意／沒把握，5 分＝非常同意／有把握）</p>
+        <div id="pretestLikertContainer"></div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button type="button" class="btn btn-green" id="submitPretestBtn" style="padding:12px 32px; font-size:1.05rem;">確認送出前測，解鎖觀察任務 ✓</button>
+      </div>
+    </section>
+
+    <!-- STEP 1: ENCYCLOPEDIA -->
+    <section id="page-step1" class="page-section">
+      <div class="page-header">
+        <h1>🔍 STEP 1｜烏龜小百科：身體構造與物種辨識</h1>
+        <p>點選下方斑龜的各個身體部位按鈕，認識牠們的構造功能與公母分辨秘訣！</p>
+      </div>
+
+      <div class="anatomy-layout">
+        <div class="note-card" style="text-align:center;">
+          <div style="font-weight:700; margin-bottom:10px; color:var(--green-dark);">點擊部位探索構造奧秘（已探索 <span id="exploredPartsCount">1</span> / 5 項）</div>
+
+          <svg viewBox="0 0 360 230" style="width:100%; max-width:340px; height:auto; background:var(--bg-cream); border:1.5px solid var(--border-brown); border-radius:16px; padding:8px;">
+            <ellipse cx="180" cy="195" rx="145" ry="16" fill="#DCEBD1" />
+            <path d="M 65 145 Q 25 150 18 142 Q 35 135 68 134 Z" fill="#6F8C58" stroke="#4A3E35" stroke-width="2.5"/>
+            <path d="M 95 152 Q 82 182 68 184 Q 90 188 112 162 Z" fill="#6F8C58" stroke="#4A3E35" stroke-width="2.5"/>
+            <path d="M 225 152 Q 238 184 256 184 Q 245 162 242 150 Z" fill="#6F8C58" stroke="#4A3E35" stroke-width="2.5"/>
+            <path d="M 78 148 Q 175 164 255 146 L 248 156 Q 175 172 86 156 Z" fill="#E9C97B" stroke="#4A3E35" stroke-width="2.5"/>
+            <path d="M 64 146 C 72 68, 255 68, 264 146 Q 165 158 64 146 Z" fill="#5D8A3C" stroke="#4A3E35" stroke-width="3"/>
+            <path d="M 110 96 L 164 88 L 218 96 L 234 128 L 164 134 L 94 128 Z" fill="none" stroke="#3B5924" stroke-width="2"/>
+            <line x1="164" y1="74" x2="164" y2="148" stroke="#3B5924" stroke-width="2"/>
+            <line x1="110" y1="96" x2="82" y2="118" stroke="#3B5924" stroke-width="2"/>
+            <line x1="218" y1="96" x2="246" y2="118" stroke="#3B5924" stroke-width="2"/>
+            <path d="M 254 132 Q 292 128 314 102 C 332 86, 348 98, 342 114 C 334 130, 298 146, 258 146 Z" fill="#6F8C58" stroke="#4A3E35" stroke-width="2.5"/>
+            <path d="M 272 132 Q 298 124 316 112" fill="none" stroke="#F4E07D" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M 274 138 Q 302 130 322 118" fill="none" stroke="#F4E07D" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="326" cy="103" r="4" fill="#2B231D"/>
+            <circle cx="327" cy="102" r="1.3" fill="#FFF"/>
+            <g style="cursor:pointer;" data-part="shell" class="svg-pin">
+              <circle cx="164" cy="106" r="13" fill="#F3D179" stroke="#4A3E35" stroke-width="2"/>
+              <text x="164" y="111" text-anchor="middle" font-size="12" font-weight="bold" fill="#3B312B">1</text>
+            </g>
+            <g style="cursor:pointer;" data-part="stripe" class="svg-pin">
+              <circle cx="305" cy="122" r="13" fill="#F3D179" stroke="#4A3E35" stroke-width="2"/>
+              <text x="305" y="127" text-anchor="middle" font-size="12" font-weight="bold" fill="#3B312B">2</text>
+            </g>
+            <g style="cursor:pointer;" data-part="claw" class="svg-pin">
+              <circle cx="246" cy="176" r="13" fill="#F3D179" stroke="#4A3E35" stroke-width="2"/>
+              <text x="246" y="181" text-anchor="middle" font-size="12" font-weight="bold" fill="#3B312B">3</text>
+            </g>
+            <g style="cursor:pointer;" data-part="tail" class="svg-pin">
+              <circle cx="42" cy="142" r="13" fill="#F3D179" stroke="#4A3E35" stroke-width="2"/>
+              <text x="42" y="147" text-anchor="middle" font-size="12" font-weight="bold" fill="#3B312B">4</text>
+            </g>
+          </svg>
+
+          <div style="margin-top:12px;">
+            <button type="button" class="hotspot-btn active" id="btn-part-shell" data-part="shell">1. 背甲與腹甲</button>
+            <button type="button" class="hotspot-btn" id="btn-part-stripe" data-part="stripe">2. 耳後黃綠細紋</button>
+            <button type="button" class="hotspot-btn" id="btn-part-claw" data-part="claw">3. 趾間蹼與利爪</button>
+            <button type="button" class="hotspot-btn" id="btn-part-tail" data-part="tail">4. 長尾巴與公母分辨</button>
+            <button type="button" class="hotspot-btn" id="btn-part-compare" data-part="compare">5. 斑龜 vs 紅耳龜對照</button>
+          </div>
+        </div>
+
+        <div class="note-card" id="anatomyDetailCard"></div>
+      </div>
+
+      <div style="text-align:center; margin-top:16px;">
+        <button type="button" class="btn btn-green" id="finishStep1Btn">我已認識烏龜構造，前往 STEP 2 迷思挑戰 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: MYTH QUIZ -->
+    <section id="page-step2" class="page-section">
+      <div class="page-header">
+        <h1>💡 STEP 2｜烏龜迷思大挑戰</h1>
+        <p>破解常見的錯誤迷思！完成全部 8 題問答即可完成本關任務。</p>
+      </div>
+
+      <div class="note-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:var(--yellow-soft);">
+        <div style="font-weight:700;">
+          題目進度：<span id="mythProgressText">第 1 / 8 題</span> ｜ 目前答對：<span id="mythScoreText" style="color:var(--green-dark);">0</span> 題
+        </div>
+        <button type="button" class="btn btn-yellow" id="openGuideBtn" style="padding:6px 14px; font-size:0.85rem;">📖 開啟迷思圖鑑 ?</button>
+      </div>
+
+      <div class="note-card" id="mythQuizCard"></div>
+    </section>
+
+    <!-- STEP 3: OBSERVATION DIARY -->
+    <section id="page-step3" class="page-section">
+      <div class="page-header">
+        <h1>📓 STEP 3｜覺軒生態池・烏龜觀察日記</h1>
+        <p>在左側記錄你的現場觀察並送出，同時點擊右側「觀察到的行為」解鎖背後生態知識！</p>
+      </div>
+
+      <div class="diary-grid">
+        <div>
+          <div class="note-card" style="padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:0 4px;">
+              <span style="font-weight:700; font-size:0.92rem;">📍 現場觀察紀錄表單</span>
+              <a href="https://script.google.com/macros/s/AKfycbz-1J5qwUyewPa_4e0A5F2D1dkx_AVF389zLhiBTCV0yi9mgO05eT_93rl3aMjM2Q/exec" target="_blank" rel="noopener" style="font-size:0.8rem; color:var(--green-dark);">若畫面未顯示請點此另開視窗 ↗</a>
+            </div>
+            <div id="localFileNotice" style="display:none; background:var(--yellow-soft); border:1px dashed var(--border-brown); border-radius:10px; padding:8px 12px; font-size:0.82rem; margin-bottom:8px;">
+              💡 偵測到你目前以本機檔案（file://）開啟，瀏覽器可能會限制內嵌表單顯示；請點擊上方「另開視窗 ↗」填寫，或上傳至 GitHub Pages 即可直接內嵌顯示。
+            </div>
+            <iframe class="gas-frame" id="diaryIframe" src="https://script.google.com/macros/s/AKfycbz-1J5qwUyewPa_4e0A5F2D1dkx_AVF389zLhiBTCV0yi9mgO05eT_93rl3aMjM2Q/exec" title="烏龜觀察日記"></iframe>
+          </div>
+        </div>
+
+        <div>
+          <div class="note-card">
+            <h3 style="margin:0 0 6px;">🔓 觀察行為知識解鎖卡</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 12px;">你在生態池看到了哪種行為？點擊卡片立即解鎖背後的生態原因：</p>
+            <div id="unlockCardsContainer"></div>
+          </div>
+
+          <div class="note-card" style="background:var(--green-soft); text-align:center;">
+            <p style="margin:0 0 10px; font-size:0.9rem; font-weight:700;">完成日記送出並解鎖知識卡後，即可進入下一關！</p>
+            <button type="button" class="btn btn-green" id="finishStep3Btn">完成觀察日記，前往 STEP 4 保育宣導 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: CONSERVATION -->
+    <section id="page-step4" class="page-section">
+      <div class="page-header">
+        <h1>🌱 STEP 4｜覺軒生態池・環境保育宣導</h1>
+        <p>愛牠就不要傷害牠！先找出下列哪些是「NG 干擾行為」，再簽署生態池守護公約。</p>
+      </div>
+
+      <div class="note-card">
+        <h3 style="margin:0 0 6px;">⚠️ 情境診斷：點選所有會傷害烏龜或破壞生態的「NG 行為」</h3>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 12px;">（提示：共有 3 個錯誤行為，請全部找出來）</p>
+        <div id="ngBehaviorsContainer"></div>
+        <div id="ngFeedback" style="margin-top:10px; font-size:0.9rem; font-weight:700; color:var(--green-dark);"></div>
+      </div>
+
+      <div class="note-card" style="background:var(--yellow-soft);">
+        <h3 style="margin:0 0 10px;">📜 覺軒生態池守護三大公約</h3>
+        <label style="display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; cursor:pointer;">
+          <input type="checkbox" class="pledge-chk" style="margin-top:5px; transform:scale(1.2);" />
+          <span><strong>一、不隨意餵食：</strong>人類的麵包、餅乾與飼料會污染水質，並導致烏龜營養失衡與甲殼變形。</span>
+        </label>
+        <label style="display:flex; align-items:flex-start; gap:10px; margin-bottom:10px; cursor:pointer;">
+          <input type="checkbox" class="pledge-chk" style="margin-top:5px; transform:scale(1.2);" />
+          <span><strong>二、不棄養與放生：</strong>絕不將寵物龜（如外來種紅耳龜）放入校園池塘，避免排擠原生斑龜生存與傳播疾病。</span>
+        </label>
+        <label style="display:flex; align-items:flex-start; gap:10px; margin-bottom:14px; cursor:pointer;">
+          <input type="checkbox" class="pledge-chk" style="margin-top:5px; transform:scale(1.2);" />
+          <span><strong>三、不驚擾與不觸摸：</strong>保持安靜距離觀察，不丟石頭試探、不抓起翻看，也不在龜殼上刻字塗鴉。</span>
+        </label>
+
+        <div style="text-align:center;">
+          <button type="button" class="btn btn-green" id="pledgeSubmitBtn" disabled>✍️ 我願意遵守公約，解鎖實戰後測 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POST-TEST -->
+    <section id="page-posttest" class="page-section">
+      <div class="page-header">
+        <h1>🎓 紀錄後實戰能力檢核（後測）</h1>
+        <p>恭喜完成所有觀察任務！請完成以下 5 題實戰檢核、能力自評與網站體驗回饋。</p>
+      </div>
+
+      <div class="note-card">
+        <label style="font-weight:700; display:block; margin-bottom:6px;">
+          學號或暱稱確認（請與前測保持一致，方便系統配對學習前後變化）
+        </label>
+        <input type="text" id="postUserIdInput" class="text-input" placeholder="請輸入你的學號或暱稱" />
+      </div>
+
+      <div id="posttestQuestionsContainer"></div>
+
+      <div class="note-card">
+        <h3 style="margin:0 0 4px;">☀️ 紀錄後實戰能力檢核</h3>
+        <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-muted);">請根據你現在的真實感受點選分數（1 分＝非常不同意，5 分＝非常同意）</p>
+        <div id="posttestLikertContainer"></div>
+      </div>
+
+      <div class="note-card">
+        <h3 style="margin:0 0 4px;">💻 網站互動體驗與學習回饋</h3>
+        <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-muted);">幫助我們改進這個烏龜觀察手帳網站（1 分＝非常不同意，5 分＝非常同意）</p>
+        <div id="uxLikertContainer"></div>
+
+        <label style="font-weight:700; display:block; margin:14px 0 8px;">對這個互動網站的想法、收穫或建議（選填）：</label>
+        <div class="spiral-box">
+          <div class="spiral-rings">
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+          </div>
+          <textarea id="uxCommentInput" class="spiral-textarea" placeholder="寫下你印象最深刻的烏龜知識，或對網站操作的小建議..."></textarea>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button type="button" class="btn btn-orange" id="submitPosttestBtn" style="padding:12px 32px; font-size:1.05rem;">🎉 送出後測並領取觀察員結業證書</button>
+      </div>
+
+      <div id="certificateBox" class="note-card" style="display:none; margin-top:24px; background:var(--green-soft); border-width:2px; text-align:center;">
+        <div style="font-size:2.2rem;">🏆</div>
+        <h2 style="margin:6px 0; color:var(--green-dark);">覺軒生態池・合格烏龜觀察員證書</h2>
+        <p id="certSummaryText" style="font-size:1rem; margin:8px 0 16px;"></p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+          <button type="button" class="btn btn-green" id="downloadCsvBtn">📥 下載前後測配對數據 (CSV)</button>
+          <button type="button" class="btn btn-yellow" id="certResetNextBtn">🔄 清除紀錄（換下一位觀察員）</button>
+          <button type="button" class="btn" data-go="home">返回首頁地圖</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">📖 烏龜迷思隨身圖鑑</h3>
+        <button type="button" class="btn" id="closeGuideBtn" style="padding:4px 12px;">✕ 關閉</button>
+      </div>
+      <div id="guideListContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const PRETEST_QUESTIONS = [
+        { id: 'pre_q1', tag: '動物分類基礎', q: '你覺得烏龜屬於哪一類動物？', options: ['兩棲類', '爬蟲類', '哺乳類', '魚類'], answer: 1 },
+        { id: 'pre_q2', tag: '曬太陽行為意義', q: '在公園或校園水池看到烏龜伸長脖子趴在石頭上曬太陽，你直覺牠在做什麼？', options: ['只是在發呆睡覺', '調節體溫並吸收紫外線', '生病游不動了', '正在找地方下蛋'], answer: 1 },
+        { id: 'pre_q3', tag: '友善互動原則', q: '如果在野外或校園遇到烏龜，下列哪種互動方式最恰當？', options: ['拿麵包或餅乾餵牠', '抓起來翻看看公母', '保持安靜距離觀察並拍照記錄', '用小石子測試牠會不會縮進殼裡'], answer: 2 },
+        { id: 'pre_q4', tag: '行動速度與習性', q: '關於烏龜的行動速度與習性，哪個說法最貼近事實？', options: ['不管在水裡或陸上都超級慢', '其實在水中游泳速度常常非常快速', '烏龜每天都要睡滿 20 小時', '烏龜完全聽不到任何聲音'], answer: 1 },
+        { id: 'pre_q5', tag: '觀察前準備工作', q: '開始進行烏龜觀察紀錄前，你認為最需要準備或注意什麼？', options: ['只要帶食物去吸引牠就好', '觀察天氣、時間與環境，並準備紀錄工具', '一定要帶網子把牠撈上岸', '晚上拿手電筒照牠的眼睛'], answer: 1 }
+      ];
+
+      const PRETEST_LIKERT = [
+        '我對烏龜日常習性的基本了解程度',
+        '我能辨認常見烏龜外觀特徵的信心',
+        '我知道野外觀察時不打擾生物的準則',
+        '我對接下來完成生態紀錄的期待與把握度'
+      ];
+
+      const POSTTEST_QUESTIONS = [
+        { id: 'post_q1', tag: '生理構造｜龜殼神經與疼痛', q: '在觀察中若發現烏龜背甲有剝落或受傷痕跡，為什麼絕對不能在龜殼上塗鴉或刻字？', options: ['因為龜殼有脊椎、肋骨癒合，並佈滿神經與血管，會痛且易感染', '因為龜殼每年都要脫掉換新', '因為會影響烏龜游泳的浮力平衡', '因為龜殼是由純粹的角質死皮組成'], answer: 0 },
+        { id: 'post_q2', tag: '攝食行為｜水下吞嚥機制', q: '許多半水棲龜（如斑龜、紅耳龜）在岸上拿到食物後，常會叼著跑回水裡才吃，主要原因是什麼？', options: ['怕被岸上的鳥類搶走', '水棲龜類沒有長舌頭與唾液，需借助水流才能順利吞嚥', '水裡比較涼爽有胃口', '必須先將食物泡軟才能咬動'], answer: 1 },
+        { id: 'post_q3', tag: '物種辨識｜斑龜 vs 紅耳龜', q: '在紀錄表填寫物種時，如何快速區分台灣原生「斑龜」與外來種「紅耳龜（巴西龜）」？', options: ['看龜殼是不是圓形的', '紅耳龜眼後通常有明顯紅色斑塊，斑龜頭頸則是黃綠色細條紋', '斑龜只會待在陸地上，紅耳龜只會待在水裡', '紅耳龜的尾巴比斑龜長很多'], answer: 1 },
+        { id: 'post_q4', tag: '環境變因｜外溫動物與氣溫', q: '分析多筆烏龜觀察紀錄時，為什麼必須同時記錄「天氣與氣溫」？', options: ['用來預測烏龜的心情好壞', '烏龜是外溫動物，環境溫度直接決定牠們的活動力與曬背頻率', '因為下雨天烏龜會消失', '只有晴天烏龜才會呼吸'], answer: 1 },
+        { id: 'post_q5', tag: '生態保育｜外來種競爭衝擊', q: '觀察紀錄中若發現水域出現大量棄養的紅耳龜，對原生斑龜最直接的生態衝擊為何？', options: ['會跟斑龜成為好朋友一起覓食', '搶奪有限的曬背空間、食物資源並可能傳播疾病', '會幫斑龜清理水裡的藻類', '兩者會自然雜交產生新品種'], answer: 1 }
+      ];
+
+      const POSTTEST_LIKERT = [
+        '實際觀察後，我能說出烏龜曬背、游泳等行為背後的生態原因',
+        '我能區分台灣原生斑龜與外來種紅耳龜的外觀差異',
+        '我能完整記錄時間、環境、天氣與烏龜行為等關鍵欄位',
+        '我更懂得如何以友善、不干擾的方式守護烏龜棲地'
+      ];
+
+      const UX_LIKERT = [
+        '網站的筆記本風格介面清晰好懂，操作起來很順暢',
+        '「烏龜小百科」與「迷思大挑戰」幫助我更看懂現場觀察到的現象',
+        '透過網站引導填寫觀察日記與解鎖知識，讓我更有興趣探索生態'
+      ];
+
+      const ANATOMY_DATA = {
+        shell: { title: '1. 背甲與腹甲（會痛的活骨骼！）', badge: '關鍵構造', desc: '烏龜的殼並不是外掛的房子，而是由<strong>脊椎骨、肋骨與真皮骨板癒合</strong>而成的骨骼，表面覆蓋角質盾片。殼內佈滿神經與微血管，烏龜能感覺到被觸摸或撞擊的疼痛，因此絕對不能在龜殼上刻字或塗油漆。' },
+        stripe: { title: '2. 耳後與頸部黃綠色細紋', badge: '斑龜正字標記', desc: '台灣原生種「斑龜（又稱長尾龜）」的頭部與頸部側面佈滿<strong>黃綠色細長條紋</strong>，看起來優雅秀氣；這也是牠與眼後有一塊大紅斑的「紅耳龜（巴西龜）」最明顯的辨識特徵。' },
+        claw: { title: '3. 趾間蹼與利爪（水陸兩用裝備）', badge: '運動構造', desc: '半水棲的斑龜趾間長有<strong>蹼膜</strong>，讓牠在水中划水時推進力十足、游泳速度非常快；指尖的<strong>利爪</strong>則幫助牠能穩穩爬上覺軒生態池的石頭或木頭上曬太陽。' },
+        tail: { title: '4. 長尾巴與公母分辨秘訣', badge: '觀察小技巧', desc: '斑龜幼龜時期尾巴特別細長，因此俗稱「長尾龜」。成龜辨別公母可看尾巴：<strong>公龜尾巴較粗長</strong>（泄殖孔距離背甲邊緣較遠），<strong>母龜尾巴較短細</strong>且體型通常比公龜大。' },
+        compare: { title: '5. 原生斑龜 vs. 外來紅耳龜（巴西龜）', badge: '生態警覺', desc: '<strong>台灣斑龜（原生）</strong>：頭頸黃綠細紋、性情較溫馴害羞。<br><strong>紅耳龜（外來入侵種）</strong>：眼後有鮮紅色粗斑紋、背甲邊緣鋸齒較明顯、搶食與搶佔曬背石頭的攻擊性較強，會壓縮原生斑龜的生存空間。' }
+      };
+
+      const MYTH_QUESTIONS = [
+        { q: '【迷思 1】卡通裡常畫烏龜脫掉殼去洗澡，現實中烏龜可以離開龜殼生活嗎？', options: ['可以，殼就像衣服一樣可以脫下來', '絕對不行，龜殼與脊椎、肋骨長在一起'], answer: 1, explain: '龜殼是烏龜骨骼的一部分，內臟就在殼的保護之下，強行分離會直接危及生命。' },
+        { q: '【迷思 2】烏龜既然在水裡生活，牠們是用「鰓」像魚一樣呼吸的嗎？', options: ['不是，烏龜用「肺」呼吸，必須浮出水面換氣', '是的，烏龜跟魚一樣用鰓呼吸'], answer: 0, explain: '烏龜是爬蟲類，用肺呼吸，必須定期把頭伸出水面換氣。' },
+        { q: '【迷思 3】俗話說「龜兔賽跑」，代表烏龜無論在陸上或水裡動作都非常慢？', options: ['沒錯，水陸都慢吞吞', '錯！半水棲龜在水中游泳速度其實非常快'], answer: 1, explain: '烏龜在陸地上走得較慢，但到了水裡有了浮力加上腳蹼划水，衝刺速度相當驚人。' },
+        { q: '【迷思 4】把路邊撿到的陸龜或寵物龜放進校園生態池「放生」，是一種善舉嗎？', options: ['不是！陸龜會溺水，外來種則會破壞生態', '是的，讓牠們回歸大自然最好'], answer: 0, explain: '隨意放生是生態殺手！陸龜丟進水池會溺死；外來種紅耳龜則會排擠原生斑龜並傳播疾病。' },
+        { q: '【迷思 5】好心拿吐司麵包或餅乾餵食生態池的烏龜，可以幫牠們補充營養？', options: ['可以，烏龜很愛吃麵包', '不行！加工食品會造成腸胃負擔與水質惡化'], answer: 1, explain: '人類麵包含有高糖、高油與酵母，烏龜無法正常代謝，吃剩的麵包更會讓池水優養化發臭。' },
+        { q: '【迷思 6】看到烏龜一動也不動趴在石頭上曬太陽，代表牠生病或昏倒了嗎？', options: ['不是，牠正在進行重要的「日光浴」', '是的，應該趕快把牠推回水裡'], answer: 0, explain: '烏龜是外溫動物，必須靠曬太陽提升體溫促進消化，並利用紫外線合成維生素 D3 幫助鈣質吸收。' },
+        { q: '【迷思 7】烏龜看起來沒有外耳殼，所以牠們是完全聽不到聲音的「聾子」？', options: ['聽得到！牠們靠鼓膜感應低頻聲音與地面震動', '完全聽不到任何聲音'], answer: 0, explain: '烏龜頭部兩側有鼓膜，對腳步聲等低頻震動非常敏感，一有動靜就會立刻潛水躲避。' },
+        { q: '【迷思 8】有人說「千年王八萬年龜」，所以烏龜真的都能活到一萬歲嗎？', options: ['誇飾說法，一般淡水龜壽命約 20～40 歲', '真的可以活超過一萬歲'], answer: 0, explain: '常見的斑龜、紅耳龜在良好環境下壽命約 20 至 40 年左右。' }
+      ];
+
+      const DIARY_UNLOCKS = [
+        { id: 'u1', title: '行為 1：☀️ 烏龜「疊羅漢」曬太陽', preview: '點擊解鎖：為什麼好幾隻烏龜要疊在一起曬背？', secret: '【解鎖知識】生態池裡適合曬太陽的石頭位置有限！疊在最上層能獲得最充足的陽光，且只要最底下的烏龜一受驚動跳水，整疊烏龜就會像警報器一樣瞬間一起落水逃生！' },
+        { id: 'u2', title: '行為 2：🦒 把後腳與脖子伸得直直的', preview: '點擊解鎖：這是瑜珈動作還是在散熱？', secret: '【解鎖知識】這是烏龜經典的「超人式曬背」！把四肢與脖子完全伸展開，能最大化皮膚受熱面積，加速血液循環並把附著在皮膚皺摺上的寄生蟲或真菌曬乾脫落。' },
+        { id: 'u3', title: '行為 3：💧 叼著食物衝回水裡才吞嚥', preview: '點擊解鎖：為什麼不在岸上直接吃掉？', secret: '【解鎖知識】半水棲龜的舌頭固定在口腔底部無法靈活捲動，也沒有分泌大量唾液，必須回到水中利用水流沖刷，才能順利把食物送進食道！' },
+        { id: 'u4', title: '行為 4：🫧 鼻孔露出水面呼氣', preview: '點擊解鎖：烏龜潛水時怎麼呼吸？', secret: '【解鎖知識】烏龜的鼻孔長在吻端最上方，讓牠們只需要把鼻尖微微頂出水面就能像潛水艇呼吸管一樣換氣。' }
+      ];
+
+      const NG_ITEMS = [
+        { id: 'ng1', text: '把吃剩的早餐吐司撕成小塊丟進池塘餵烏龜', isNg: true, reason: '正確！麵包會污染水質並導致烏龜腸胃病變。' },
+        { id: 'ng2', text: '站在池畔步道安靜用手機拍下烏龜曬太陽的樣子', isNg: false, reason: '這是友善的正確觀察行為，不會干擾烏龜喔！' },
+        { id: 'ng3', text: '家裡不想養巴西龜了，帶來學校生態池「放生」讓牠交朋友', isNg: true, reason: '正確！隨意放生外來種會嚴重排擠原生斑龜生存。' },
+        { id: 'ng4', text: '撿小樹枝或小石子輕輕丟向烏龜，測試牠會不會縮頭', isNg: true, reason: '正確！丟擲異物會造成烏龜極大緊迫甚至砸傷背甲。' }
+      ];
+
+      function getInitialState() {
+        return {
+          previewMode: false,
+          userId: '',
+          completed: { pretest: false, step1: false, step2: false, step3: false, step4: false, posttest: false },
+          pretestAnswers: {},
+          pretestLikert: {},
+          posttestAnswers: {},
+          posttestLikert: {},
+          uxLikert: {},
+          uxComment: '',
+          exploredAnatomy: ['shell'],
+          mythIndex: 0,
+          mythScore: 0,
+          mythAnsweredCurrent: false,
+          unlockedDiaryCards: [],
+          selectedNg: []
+        };
+      }
+
+      let state = getInitialState();
+
+      try {
+        const saved = localStorage.getItem('tamsui_turtle_portal_v1');
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {}
+
+      if (window.location.protocol === 'file:') {
+        const notice = document.getElementById('localFileNotice');
+        if (notice) notice.style.display = 'block';
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem('tamsui_turtle_portal_v1', JSON.stringify(state));
+        } catch (e) {}
+        updateUI();
+      }
+
+      function resetForNextUser() {
+        if (!confirm('確定要清除目前這台裝置的作答與任務進度，讓下一位觀察員重新開始嗎？\n（建議先確認已完成後測並下載 CSV 數據）')) return;
+        const keepPreview = state.previewMode;
+        state = getInitialState();
+        state.previewMode = keepPreview;
+        try {
+          localStorage.removeItem('tamsui_turtle_portal_v1');
+        } catch (e) {}
+
+        document.getElementById('preUserIdInput').value = '';
+        document.getElementById('postUserIdInput').value = '';
+        document.getElementById('uxCommentInput').value = '';
+        document.getElementById('certificateBox').style.display = 'none';
+        document.querySelectorAll('.pledge-chk').forEach(c => c.checked = false);
+        document.getElementById('pledgeSubmitBtn').disabled = true;
+
+        renderAllModules();
+        navigateTo('home');
+      }
+
+      function navigateTo(target) {
+        if (!state.previewMode) {
+          if (['step1', 'step2', 'step3', 'step4'].includes(target) && !state.completed.pretest) {
+            alert('💡 請先完成「前測」報到，就能開啟四大觀察任務囉！（老師或評審可點擊右上角切換為「教師預覽模式」）');
+            target = 'pretest';
+          }
+          if (target === 'posttest') {
+            const allFourDone = state.completed.step1 && state.completed.step2 && state.completed.step3 && state.completed.step4;
+            if (!allFourDone) {
+              alert('💡 請先完成 STEP 1 ～ STEP 4 四項學習任務，才能解鎖最終後測喔！');
+              return;
+            }
+          }
+        }
+
+        document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+        const activeSec = document.getElementById('page-' + target);
+        if (activeSec) activeSec.classList.add('active');
+
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.target === target);
+        });
+
+        if (target === 'posttest' && state.userId) {
+          const postInput = document.getElementById('postUserIdInput');
+          if (postInput && !postInput.value) postInput.value = state.userId;
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateUI() {
+        const modeBtn = document.getElementById('modeToggleBtn');
+        if (state.previewMode) {
+          modeBtn.textContent = '🔓 教師預覽模式（全關卡開放）';
+          modeBtn.classList.add('preview-on');
+        } else {
+          modeBtn.textContent = '🔒 研究模式（依序解鎖）';
+          modeBtn.classList.remove('preview-on');
+        }
+
+        document.getElementById('displayUserId').textContent = state.userId || '尚未報到（請先填寫前測）';
+
+        const steps = ['step1', 'step2', 'step3', 'step4'];
+        const doneCount = steps.filter(s => state.completed[s]).length;
+        document.getElementById('progressText').textContent = `${doneCount} / 4 完成`;
+        document.getElementById('progressFill').style.width = `${(doneCount / 4) * 100}%`;
+
+        ['pretest', 'step1', 'step2', 'step3', 'step4', 'posttest'].forEach(key => {
+          const pill = document.getElementById('nav-' + key);
+          if (!pill) return;
+          pill.classList.toggle('done', !!state.completed[key]);
+          if (state.previewMode) {
+            pill.disabled = false;
+          } else {
+            if (key === 'pretest') pill.disabled = false;
+            else if (['step1', 'step2', 'step3', 'step4'].includes(key)) pill.disabled = !state.completed.pretest;
+            else if (key === 'posttest') pill.disabled = doneCount < 4;
+          }
+        });
+
+        steps.forEach(s => {
+          const stamp = document.getElementById('stamp-' + s);
+          const card = document.getElementById('card-' + s);
+          if (stamp) stamp.style.display = state.completed[s] ? 'block' : 'none';
+          if (card) card.classList.toggle('locked', !state.previewMode && !state.completed.pretest);
+        });
+
+        document.getElementById('homePretestBtn').textContent = state.completed.pretest ? '✓ 已完成前測（檢視內容）' : '📝 開始填寫前測';
+        document.getElementById('homePosttestBtn').disabled = !state.previewMode && doneCount < 4;
+      }
+
+      document.getElementById('brandBtn').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('resetUserBtn').addEventListener('click', resetForNextUser);
+      document.getElementById('certResetNextBtn').addEventListener('click', resetForNextUser);
+
+      document.getElementById('modeToggleBtn').addEventListener('click', () => {
+        state.previewMode = !state.previewMode;
+        saveState();
+      });
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.target));
+      });
+
+      document.querySelectorAll('[data-go]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.go));
+      });
+
+      function renderQuizBlock(questions, containerId, stateKey, badgeColor) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = questions.map((item, idx) => {
+          const letters = ['A', 'B', 'C', 'D'];
+          const chosen = state[stateKey][item.id];
+          return `
+            <div class="note-card">
+              <div class="q-header">
+                <div class="q-badge ${badgeColor}">Q${idx + 1}</div>
+                <div>
+                  <span class="q-tag ${badgeColor}">${item.tag}</span>
+                  <p class="q-title">${item.q}</p>
+                </div>
+              </div>
+              <div class="option-list">
+                ${item.options.map((opt, optIdx) => {
+                  const isSel = chosen === optIdx;
+                  const selClass = isSel ? (badgeColor === 'orange' ? 'selected-orange' : 'selected') : '';
+                  return `
+                    <div class="option-item ${selClass}" data-qid="${item.id}" data-opt="${optIdx}">
+                      <span class="opt-letter">${letters[optIdx]}</span>
+                      <span>${opt}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.option-item').forEach(el => {
+          el.addEventListener('click', () => {
+            state[stateKey][el.dataset.qid] = Number(el.dataset.opt);
+            saveState();
+            renderQuizBlock(questions, containerId, stateKey, badgeColor);
+          });
+        });
+      }
+
+      function renderLikertBlock(items, containerId, stateKey, badgeColor) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = items.map((text, idx) => {
+          const val = state[stateKey][idx];
+          return `
+            <div class="likert-row">
+              <div class="likert-text">${idx + 1}. ${text}</div>
+              <div class="likert-btns">
+                ${[1, 2, 3, 4, 5].map(score => {
+                  const activeClass = val === score ? (badgeColor === 'orange' ? 'active-orange' : 'active') : '';
+                  return `<button type="button" class="likert-btn ${activeClass}" data-idx="${idx}" data-score="${score}">${score}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.likert-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state[stateKey][Number(btn.dataset.idx)] = Number(btn.dataset.score);
+            saveState();
+            renderLikertBlock(items, containerId, stateKey, badgeColor);
+          });
+        });
+      }
+
+      document.getElementById('submitPretestBtn').addEventListener('click', () => {
+        const uid = document.getElementById('preUserIdInput').value.trim();
+        if (!uid) {
+          alert('請先填寫「學號或暱稱」，方便後續配對學習成效喔！');
+          document.getElementById('preUserIdInput').focus();
+          return;
+        }
+        if (Object.keys(state.pretestAnswers).length < PRETEST_QUESTIONS.length) {
+          alert('還有基礎知識選擇題尚未作答完成喔！');
+          return;
+        }
+        if (Object.keys(state.pretestLikert).length < PRETEST_LIKERT.length) {
+          alert('請完成底部的 4 題「觀察前自我信心評估」量表！');
+          return;
+        }
+        state.userId = uid;
+        state.completed.pretest = true;
+        saveState();
+        alert(`🎉 報到成功！歡迎觀察員「${uid}」，已為你解鎖全部四項生態任務！`);
+        navigateTo('home');
+      });
+
+      function selectAnatomy(partKey) {
+        if (!state.exploredAnatomy.includes(partKey)) {
+          state.exploredAnatomy.push(partKey);
+          saveState();
+        }
+        document.getElementById('exploredPartsCount').textContent = state.exploredAnatomy.length;
+        document.querySelectorAll('.hotspot-btn').forEach(b => b.classList.remove('active'));
+        const activeBtn = document.getElementById('btn-part-' + partKey);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        const info = ANATOMY_DATA[partKey];
+        document.getElementById('anatomyDetailCard').innerHTML = `
+          <span class="pill-tag" style="background:var(--yellow-main);">${info.badge}</span>
+          <h3 style="margin:10px 0 8px; color:var(--green-dark);">${info.title}</h3>
+          <p style="margin:0; font-size:0.96rem; line-height:1.75;">${info.desc}</p>
+        `;
+      }
+
+      document.querySelectorAll('[data-part]').forEach(el => {
+        el.addEventListener('click', () => selectAnatomy(el.dataset.part));
+      });
+
+      document.getElementById('finishStep1Btn').addEventListener('click', () => {
+        state.completed.step1 = true;
+        saveState();
+        navigateTo('step2');
+      });
+
+      function renderMythQuiz() {
+        const idx = state.mythIndex;
+        const total = MYTH_QUESTIONS.length;
+        const item = MYTH_QUESTIONS[idx];
+
+        document.getElementById('mythProgressText').textContent = `第 ${idx + 1} / ${total} 題`;
+        document.getElementById('mythScoreText').textContent = state.mythScore;
+
+        const card = document.getElementById('mythQuizCard');
+        card.innerHTML = `
+          <h3 style="margin:0 0 14px; font-size:1.08rem;">${item.q}</h3>
+          <div class="option-list">
+            ${item.options.map((opt, i) => `
+              <div class="option-item" id="myth-opt-${i}" data-choice="${i}">
+                <span class="opt-letter">${i === 0 ? 'A' : 'B'}</span>
+                <span>${opt}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div id="mythFeedback" class="feedback-banner"></div>
+          <div style="margin-top:16px; text-align:right;" id="mythNextWrap"></div>
+        `;
+        state.mythAnsweredCurrent = false;
+
+        card.querySelectorAll('.option-item').forEach(el => {
+          el.addEventListener('click', () => {
+            if (state.mythAnsweredCurrent) return;
+            state.mythAnsweredCurrent = true;
+            const choiceIdx = Number(el.dataset.choice);
+            const isCorrect = choiceIdx === item.answer;
+            if (isCorrect) state.mythScore++;
+
+            document.getElementById('mythScoreText').textContent = state.mythScore;
+            document.getElementById('myth-opt-' + choiceIdx).classList.add(isCorrect ? 'selected' : 'selected-orange');
+            if (!isCorrect) document.getElementById('myth-opt-' + item.answer).classList.add('selected');
+
+            const fb = document.getElementById('mythFeedback');
+            fb.className = 'feedback-banner ' + (isCorrect ? 'correct' : 'wrong');
+            fb.innerHTML = `<strong>${isCorrect ? '🎉 答對了！觀念非常正確：' : '💡 差一點！其實真相是：'}</strong><br><span>${item.explain}</span>`;
+
+            const nextWrap = document.getElementById('mythNextWrap');
+            if (state.mythIndex < MYTH_QUESTIONS.length - 1) {
+              nextWrap.innerHTML = `<button type="button" class="btn btn-green" id="nextMythBtn">下一題 →</button>`;
+              document.getElementById('nextMythBtn').addEventListener('click', () => {
+                state.mythIndex++;
+                renderMythQuiz();
+              });
+            } else {
+              nextWrap.innerHTML = `<button type="button" class="btn btn-green" id="finishStep2Btn">🎊 完成迷思挑戰，前往 STEP 3 觀察日記 →</button>`;
+              document.getElementById('finishStep2Btn').addEventListener('click', () => {
+                state.completed.step2 = true;
+                saveState();
+                navigateTo('step3');
+              });
+            }
+          });
+        });
+      }
+
+      document.getElementById('openGuideBtn').addEventListener('click', () => {
+        document.getElementById('guideListContainer').innerHTML = MYTH_QUESTIONS.map(m => `
+          <div style="background:#fff; border:1.5px solid var(--border-brown); border-radius:12px; padding:12px; margin-bottom:10px;">
+            <div style="font-weight:700; font-size:0.92rem; margin-bottom:4px;">${m.q}</div>
+            <div style="font-size:0.86rem; color:var(--green-dark);">✓ ${m.explain}</div>
+          </div>
+        `).join('');
+        document.getElementById('guideModal').classList.add('open');
+      });
+
+      document.getElementById('closeGuideBtn').addEventListener('click', () => {
+        document.getElementById('guideModal').classList.remove('open');
+      });
+
+      document.getElementById('guideModal').addEventListener('click', (e) => {
+        if (e.target.id === 'guideModal') document.getElementById('guideModal').classList.remove('open');
+      });
+
+      function renderUnlockCards() {
+        const container = document.getElementById('unlockCardsContainer');
+        container.innerHTML = DIARY_UNLOCKS.map(card => {
+          const isUnlocked = state.unlockedDiaryCards.includes(card.id);
+          return `
+            <div class="unlock-item ${isUnlocked ? 'unlocked' : ''}" data-uid="${card.id}">
+              <div style="font-weight:700; font-size:0.94rem;">${card.title} ${isUnlocked ? '✅' : '🔒'}</div>
+              <div style="font-size:0.85rem; margin-top:4px; color:${isUnlocked ? 'var(--text-dark)' : 'var(--text-muted)'};">
+                ${isUnlocked ? card.secret : card.preview}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.unlock-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const id = el.dataset.uid;
+            if (!state.unlockedDiaryCards.includes(id)) {
+              state.unlockedDiaryCards.push(id);
+              saveState();
+              renderUnlockCards();
+            }
+          });
+        });
+      }
+
+      document.getElementById('finishStep3Btn').addEventListener('click', () => {
+        state.completed.step3 = true;
+        saveState();
+        navigateTo('step4');
+      });
+
+      function renderNgBehaviors() {
+        const container = document.getElementById('ngBehaviorsContainer');
+        container.innerHTML = NG_ITEMS.map(item => {
+          const picked = state.selectedNg.includes(item.id);
+          const cls = picked ? (item.isNg ? 'selected-orange' : 'selected') : '';
+          return `
+            <div class="option-item ${cls}" style="margin-bottom:8px;" data-ngid="${item.id}">
+              <span class="opt-letter">${picked ? (item.isNg ? '!' : '✓') : '?'}</span>
+              <div>
+                <div>${item.text}</div>
+                ${picked ? `<div style="font-size:0.82rem; font-weight:700; margin-top:3px; color:${item.isNg ? '#A64219' : 'var(--green-dark)'};">${item.reason}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.option-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const id = el.dataset.ngid;
+            if (!state.selectedNg.includes(id)) {
+              state.selectedNg.push(id);
+              saveState();
+              renderNgBehaviors();
+            }
+          });
+        });
+
+        const foundNgCount = NG_ITEMS.filter(i => i.isNg && state.selectedNg.includes(i.id)).length;
+        document.getElementById('ngFeedback').textContent = foundNgCount === 3
+          ? '🎉 太棒了！你已成功找出全部 3 項 NG 干擾行為，請在下方勾選守護公約！'
+          : `目前已找出 ${foundNgCount} / 3 項 NG 行為`;
+      }
+
+      document.querySelectorAll('.pledge-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const allChecked = Array.from(document.querySelectorAll('.pledge-chk')).every(c => c.checked);
+          document.getElementById('pledgeSubmitBtn').disabled = !allChecked;
+        });
+      });
+
+      document.getElementById('pledgeSubmitBtn').addEventListener('click', () => {
+        state.completed.step4 = true;
+        saveState();
+        navigateTo('posttest');
+      });
+
+      document.getElementById('submitPosttestBtn').addEventListener('click', () => {
+        const uid = document.getElementById('postUserIdInput').value.trim() || state.userId;
+        if (!uid) {
+          alert('請填寫你的學號或暱稱！');
+          return;
+        }
+        if (Object.keys(state.posttestAnswers).length < POSTTEST_QUESTIONS.length) {
+          alert('請完成全部 5 題實戰檢核選擇題！');
+          return;
+        }
+        if (Object.keys(state.posttestLikert).length < POSTTEST_LIKERT.length || Object.keys(state.uxLikert).length < UX_LIKERT.length) {
+          alert('請完成所有 1～5 分評估量表！');
+          return;
+        }
+
+        state.userId = uid;
+        state.uxComment = document.getElementById('uxCommentInput').value.trim();
+        state.completed.posttest = true;
+        saveState();
+
+        const preScore = PRETEST_QUESTIONS.reduce((acc, q) => acc + (state.pretestAnswers[q.id] === q.answer ? 20 : 0), 0);
+        const postScore = POSTTEST_QUESTIONS.reduce((acc, q) => acc + (state.posttestAnswers[q.id] === q.answer ? 20 : 0), 0);
+
+        const certBox = document.getElementById('certificateBox');
+        certBox.style.display = 'block';
+        document.getElementById('certSummaryText').innerHTML = `
+          觀察員 <strong>${uid}</strong> 已完成覺軒生態池全系列觀察訓練！<br>
+          前測基礎認知得分：<strong>${preScore} 分</strong> ➔ 後測實戰檢核得分：<strong>${postScore} 分</strong>
+        `;
+        certBox.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+        const preScore = PRETEST_QUESTIONS.reduce((acc, q) => acc + (state.pretestAnswers[q.id] === q.answer ? 1 : 0), 0);
+        const postScore = POSTTEST_QUESTIONS.reduce((acc, q) => acc + (state.posttestAnswers[q.id] === q.answer ? 1 : 0), 0);
+        const headers = [
+          'UserID', 'Timestamp',
+          'Pre_Q1', 'Pre_Q2', 'Pre_Q3', 'Pre_Q4', 'Pre_Q5', 'Pre_Correct_Total',
+          'Pre_Conf1', 'Pre_Conf2', 'Pre_Conf3', 'Pre_Conf4',
+          'Post_Q1', 'Post_Q2', 'Post_Q3', 'Post_Q4', 'Post_Q5', 'Post_Correct_Total',
+          'Post_Skill1', 'Post_Skill2', 'Post_Skill3', 'Post_Skill4',
+          'UX_1', 'UX_2', 'UX_3', 'Comment'
+        ];
+        const row = [
+          `"${state.userId}"`,
+          `"${new Date().toISOString()}"`,
+          ...PRETEST_QUESTIONS.map(q => state.pretestAnswers[q.id] ?? ''),
+          preScore,
+          ...[0,1,2,3].map(i => state.pretestLikert[i] ?? ''),
+          ...POSTTEST_QUESTIONS.map(q => state.posttestAnswers[q.id] ?? ''),
+          postScore,
+          ...[0,1,2,3].map(i => state.posttestLikert[i] ?? ''),
+          ...[0,1,2].map(i => state.uxLikert[i] ?? ''),
+          `"${(state.uxComment || '').replace(/"/g, '""')}"`
+        ];
+
+        const csvContent = '\uFEFF' + headers.join(',') + '\n' + row.join(',');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `烏龜觀察手帳_前後測數據_${state.userId || 'observer'}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      function renderAllModules() {
+        if (state.userId) {
+          document.getElementById('preUserIdInput').value = state.userId;
+          document.getElementById('postUserIdInput').value = state.userId;
+        }
+        if (state.uxComment) {
+          document.getElementById('uxCommentInput').value = state.uxComment;
+        }
+        renderQuizBlock(PRETEST_QUESTIONS, 'pretestQuestionsContainer', 'pretestAnswers', 'green');
+        renderLikertBlock(PRETEST_LIKERT, 'pretestLikertContainer', 'pretestLikert', 'green');
+        renderQuizBlock(POSTTEST_QUESTIONS, 'posttestQuestionsContainer', 'posttestAnswers', 'orange');
+        renderLikertBlock(POSTTEST_LIKERT, 'posttestLikertContainer', 'posttestLikert', 'orange');
+        renderLikertBlock(UX_LIKERT, 'uxLikertContainer', 'uxLikert', 'orange');
+        selectAnatomy('shell');
+        renderMythQuiz();
+        renderUnlockCards();
+        renderNgBehaviors();
+        updateUI();
+      }
+
+      renderAllModules();
+    });
+  </script>
+</body>
+</html>
